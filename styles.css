@@ -66,3 +66,30 @@ fieldset.color-row{border:0;padding:0}.color-row legend{font-size:14px;margin-bo
 }
 
 .product-price { display: block; margin-block: .35rem; color: #59432d; font-variant-numeric: tabular-nums; }
+
+/* Build a package inside its existing product dialog. */
+.scent-picker { margin: 1rem 0 .5rem; }
+.scent-picker h3 { margin: 0 0 .35rem; }
+.scent-picker > p { margin: .4rem 0 .75rem; }
+.scent-group { border: 1px solid #e1d4bd; border-radius: 14px; margin-block: .55rem; background: #fffdf8; overflow: hidden; }
+.scent-group summary { cursor: pointer; padding: .7rem; display: flex; gap: .45rem; align-items: center; justify-content: space-between; font-weight: 700; min-height: 44px; }
+.scent-group summary::-webkit-details-marker { display: none; }
+.scent-group summary > span::before { content: '＋'; margin-inline-end: .3rem; color: #745635; }
+.scent-group[open] summary > span::before { content: '−'; }
+.scent-group summary small { font-weight: 400; }
+.scent-group summary b { flex: none; color: #5d472d; background: #f0e6d5; border-radius: 999px; padding: .2rem .55rem; font-size: .85rem; }
+.scent-group summary b.filled { color: #264c36; background: #e7f0e8; }
+.scent-options { padding-inline: .55rem; }
+.scent-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: .45rem; border-block-start: 1px solid #eee5d8; min-height: 52px; }
+.scent-row img { width: 32px; height: 38px; object-fit: contain; background: white; border-radius: 5px; }
+.scent-row > span { color: #372b20; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.3; }
+.scent-controls { display: flex; align-items: center; gap: .12rem; font-variant-numeric: tabular-nums; }
+.scent-controls button { width: 44px; height: 44px; padding: 0; border: 1px solid #d7c6ab; border-radius: 10px; background: white; color: #48331f; font-size: 1.15rem; }
+.scent-controls output { min-width: 1.4em; text-align: center; }
+.scent-controls button:disabled, .scent-add button:disabled, #copyMessage:disabled, #whatsappLink:not([href]) { opacity: .48; cursor: not-allowed; }
+.scent-progress { font-weight: 700; color: #59432d; }
+.scent-add { position: sticky; bottom: 0; background: #fffdf8; padding-block: .3rem .6rem; }
+.scent-add .primary { width: 100%; }
+.cart-scents { margin: .45rem 0; padding-inline-start: 1.1rem; color: #59432d; font-size: .84rem; }
+.scent-edit { margin-bottom: .45rem; }
+@media (max-width: 359px) { .scent-row { grid-template-columns: minmax(0,1fr) auto; } .scent-row img { display: none; } }

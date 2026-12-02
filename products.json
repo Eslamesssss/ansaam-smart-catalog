@@ -1184,20 +1184,60 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/gchj6c6gaqhddcspwypw.png",
     "colors": [],
     "duration": "",
-    "priceKwd": 18.5
+    "priceKwd": 18.5,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 4,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      },
+      {
+        "category": "pyramids",
+        "count": 1,
+        "unit": "اختيار",
+        "label": "البخور الهرمي"
+      },
+      {
+        "category": "cones",
+        "count": 2,
+        "unit": "علبة",
+        "label": "البخور المخروطي"
+      }
+    ]
   },
   {
     "id": "collection-xojbn6fjtbq1ga9g3vnq",
     "name": "بكج لولوه",
     "variant": "باكدج",
     "group": "packages",
-    "desc": "٤ علب جلاكسي ٥ ساعات مع بخور هرمي ومخروطي ومبخرة كبيرة",
+    "desc": "٤ علب جلاكسي ٥ ساعات، وقطعتان هرمي، وحبتان مخروطي، ومبخرة كبيرة",
     "notes": "",
     "facts": [],
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/xojbn6fjtbq1ga9g3vnq.png",
     "colors": [],
     "duration": "",
-    "priceKwd": 19.5
+    "priceKwd": 19.5,
+    "scentGroups": [
+      {
+        "category": "galaxy5",
+        "count": 4,
+        "unit": "علبة",
+        "label": "جلاكسي ٥ ساعات"
+      },
+      {
+        "category": "pyramids",
+        "count": 2,
+        "unit": "قطعة",
+        "label": "البخور الهرمي"
+      },
+      {
+        "category": "cones",
+        "count": 2,
+        "unit": "حبة",
+        "label": "البخور المخروطي"
+      }
+    ]
   },
   {
     "id": "collection-m1nfgnhv5f9b8ks57iuj",
@@ -1210,7 +1250,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/m1nfgnhv5f9b8ks57iuj.png",
     "colors": [],
     "duration": "",
-    "priceKwd": 35
+    "priceKwd": 35,
+    "scentGroups": [
+      {
+        "category": "cones",
+        "count": 20,
+        "unit": "حبة",
+        "label": "البخور المخروطي"
+      }
+    ]
   },
   {
     "id": "collection-ry3cwffg5sqesuj7wkgu",
@@ -1223,20 +1271,36 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/ry3cwffg5sqesuj7wkgu.webp",
     "colors": [],
     "duration": "90m",
-    "priceKwd": 14.5
+    "priceKwd": 14.5,
+    "scentGroups": [
+      {
+        "category": "sticks90",
+        "count": 10,
+        "unit": "علبة",
+        "label": "أعواد ٩٠ دقيقة"
+      }
+    ]
   },
   {
     "id": "collection-ngvrrevmzcei1xuowrek",
     "name": "بكج جنى",
     "variant": "باكدج",
     "group": "packages",
-    "desc": "٨ أعواد جلاكسي مع مبخرتين كبيرتين",
+    "desc": "٨ أعواد بخور من فئة ساعتين ونصف مع مبخرتين كبيرتين",
     "notes": "",
     "facts": [],
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/ngvrrevmzcei1xuowrek.png",
     "colors": [],
     "duration": "150m",
-    "priceKwd": 16.5
+    "priceKwd": 16.5,
+    "scentGroups": [
+      {
+        "category": "sticks150",
+        "count": 8,
+        "unit": "عود",
+        "label": "أعواد ساعتين ونصف"
+      }
+    ]
   },
   {
     "id": "collection-yjccsu7jtrk5fpdqghcx",
@@ -1249,7 +1313,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/yjccsu7jtrk5fpdqghcx.png",
     "colors": [],
     "duration": "3h",
-    "priceKwd": 17
+    "priceKwd": 17,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 10,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-ry1hrlmw9mlllysqvx0t",
@@ -1262,7 +1334,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/ry1hrlmw9mlllysqvx0t.png",
     "colors": [],
     "duration": "3h",
-    "priceKwd": 17.5
+    "priceKwd": 17.5,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 7,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-smjvqkgajtt3f8stqsz2",
@@ -1275,7 +1355,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/smjvqkgajtt3f8stqsz2.png",
     "colors": [],
     "duration": "5h",
-    "priceKwd": 19
+    "priceKwd": 19,
+    "scentGroups": [
+      {
+        "category": "galaxy5",
+        "count": 10,
+        "unit": "علبة",
+        "label": "جلاكسي ٥ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-cpz6qlzjwjsmmzlqe7q1",
@@ -1288,7 +1376,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/cpz6qlzjwjsmmzlqe7q1.png",
     "colors": [],
     "duration": "5h",
-    "priceKwd": 20
+    "priceKwd": 20,
+    "scentGroups": [
+      {
+        "category": "galaxy5",
+        "count": 7,
+        "unit": "علبة",
+        "label": "جلاكسي ٥ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-mqnnad024szmmhlndkqc",
@@ -1301,7 +1397,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/mqnnad024szmmhlndkqc.jpg",
     "colors": [],
     "duration": "5h",
-    "priceKwd": 4.5
+    "priceKwd": 4.5,
+    "scentGroups": [
+      {
+        "category": "galaxy5",
+        "count": 3,
+        "unit": "علبة",
+        "label": "جلاكسي ٥ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-w8gqc7ux35qetf0u1riq",
@@ -1314,7 +1418,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/w8gqc7ux35qetf0u1riq.jpg",
     "colors": [],
     "duration": "3h",
-    "priceKwd": 6
+    "priceKwd": 6,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 4,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-nyao1qxksujkeuto6mmg",
@@ -1327,7 +1439,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/nyao1qxksujkeuto6mmg.jpg",
     "colors": [],
     "duration": "3h",
-    "priceKwd": 5.75
+    "priceKwd": 5.75,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 2,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-yntp8iighcldihr5dax2",
@@ -1340,7 +1460,15 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/yntp8iighcldihr5dax2.jpg",
     "colors": [],
     "duration": "3h",
-    "priceKwd": 4
+    "priceKwd": 4,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 1,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      }
+    ]
   },
   {
     "id": "collection-pelkaiybjapcopvmoadc",
@@ -1353,6 +1481,14 @@
     "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/pelkaiybjapcopvmoadc.jpg",
     "colors": [],
     "duration": "90m",
-    "priceKwd": 3.25
+    "priceKwd": 3.25,
+    "scentGroups": [
+      {
+        "category": "sticks90",
+        "count": 1,
+        "unit": "علبة",
+        "label": "أعواد ٩٠ دقيقة"
+      }
+    ]
   }
 ]
