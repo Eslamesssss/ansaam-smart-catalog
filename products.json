@@ -220,7 +220,8 @@
     "image": "assets/6223007571777.jpg",
     "variant": "أعواد ٩٠ دقيقة",
     "duration": "90m",
-    "colors": []
+    "colors": [],
+    "priceKwd": 1
   },
   {
     "id": "6223007571371",
@@ -283,7 +284,8 @@
     "image": "assets/6224009969210.jpg",
     "variant": "أعواد ٩٠ دقيقة",
     "duration": "90m",
-    "colors": []
+    "colors": [],
+    "priceKwd": 1
   },
   {
     "id": "6224009969173",
@@ -330,7 +332,8 @@
     "image": "assets/6224009969203.jpg",
     "variant": "أعواد ٩٠ دقيقة",
     "duration": "90m",
-    "colors": []
+    "colors": [],
+    "priceKwd": 1
   },
   {
     "id": "6223007570275",
@@ -345,7 +348,8 @@
     "image": "assets/6223007570275.jpg",
     "variant": "أعواد ٩٠ دقيقة",
     "duration": "90m",
-    "colors": []
+    "colors": [],
+    "priceKwd": 1
   },
   {
     "id": "6223007570282",
@@ -360,7 +364,8 @@
     "image": "assets/6223007570282.jpg",
     "variant": "أعواد ٩٠ دقيقة",
     "duration": "90m",
-    "colors": []
+    "colors": [],
+    "priceKwd": 1
   },
   {
     "id": "6224009969517",
@@ -759,7 +764,8 @@
     "image": "assets/6223007570824.jpg",
     "variant": "مخروطي — ١٥ قطعة",
     "duration": "45m",
-    "colors": []
+    "colors": [],
+    "priceKwd": 2
   },
   {
     "id": "6223007570817",
