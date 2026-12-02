@@ -93,3 +93,21 @@ fieldset.color-row{border:0;padding:0}.color-row legend{font-size:14px;margin-bo
 .cart-scents { margin: .45rem 0; padding-inline-start: 1.1rem; color: #59432d; font-size: .84rem; }
 .scent-edit { margin-bottom: .45rem; }
 @media (max-width: 359px) { .scent-row { grid-template-columns: minmax(0,1fr) auto; } .scent-row img { display: none; } }
+
+/* Delivery estimate only needs a governorate and an area. */
+.shipping-panel[hidden], #shipMeter[hidden] { display: none; }
+.shipping-panel { border: 1px solid #e0d2b7; background: #f8f3e9; border-radius: 14px; margin: .85rem 0 1rem; padding: .75rem .9rem; }
+.shipping-panel h3 { font-size: 1rem; }
+#shipMeter { display: block; width: 100%; height: .55rem; margin: .45rem 0; accent-color: #88632e; background: #e6dece; border: 0; border-radius: 999px; overflow: hidden; }
+#shipMeter::-webkit-progress-bar { background: #e6dece; }
+#shipMeter::-webkit-progress-value { background: #88632e; border-radius: 999px; }
+#shipMeter::-moz-progress-bar { background: #88632e; border-radius: 999px; }
+.shipping-hint { color: #674b26; font-size: .88rem; font-weight: 700; }
+.shipping-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-block: .5rem; }
+.shipping-fields label { min-width: 0; font-size: .8rem; font-weight: 700; }
+.shipping-fields select { display: block; width: 100%; min-height: 44px; border: 1px solid #d9cbb3; background: #fffdf9; color: #302a23; padding: .3rem .45rem; border-radius: 8px; font-size: .86rem; }
+.shipping-fields select:disabled { opacity: .65; }
+.shipping-totals { margin: 0; font-size: .85rem; }
+.shipping-totals > div { display: flex; gap: .6rem; justify-content: space-between; align-items: baseline; }
+.shipping-totals dd { margin: 0; text-align: end; }
+.shipping-totals > div:last-child { border-top: 1px solid #e1d5bf; margin-top: .28rem; padding-top: .23rem; font-weight: 700; }

@@ -1,4 +1,6 @@
 import {clampQty,normalize,cartKey,cleanCart,addItem,buildMessage,readScents,scentTotal,scentsComplete,scentSummary} from './model.mjs';
+import {areas,threshold,kwd,isArea,deliveryQuote,shippingMessage} from './shipping.mjs';
+let shipGov='',shipArea='';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),ar=n=>Number(n).toLocaleString('ar-KW');
 const groups=[['','كل المنتجات'],['distributions','توزيعات'],['offers','عروض'],['packages','باكجات'],['galaxy5','جلاكسي ٥ ساعات'],['mini3','ميني جلاكسي ٣ ساعات'],['sticks90','أعواد ٩٠ دقيقة'],['sticks150','أعواد ساعتين ونصف'],['assorted','تشكيلات متنوعة'],['relax','ريلاكس'],['cones','المخروطي'],['pyramids','الهرمي'],['cubes','المكعبات'],['pouches','البخور العربي'],['burners','المباخر والهدايا']];
 const tastes=[['wood','العود والأخشاب',['عود','صندل','أرز','خشب','باتشولي','كشمير']],['musk','المسك',['مسك']],['floral','الزهور',['ورد','زهور','ياسمين','زهر','لافندر','بنفسج','يلانغ','لوتس']],['spice','العنبر والتوابل',['عنبر','قرفة','قرنفل','زعفران','هيل','فلفل','توابل']],['sweet','الحلوة والدافية',['فانيليا','تونكا','عسل','خوخ']],['fresh','المنعشة',['حمضيات','ليمون','برغموت','برتقال','نعناع','أوكالبتوس']]];
@@ -7,7 +9,7 @@ let visibleCount = productsPerPage;
 let lastFilter = '';
 let products=[],config={},cart=[],saved=new Set(),note='',filters={q:'',group:'',taste:'',duration:'',occasion:'',saved:false},toastTimer;
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
-function persist(){try{localStorage.setItem('ansaam-selection-v1',JSON.stringify({cart,saved:[...saved],note}))}catch{toast('اختياراتك متاحة بهالجلسة، بس تعذّر حفظها على الجهاز.')}}
+function persist(){try{localStorage.setItem('ansaam-selection-v1',JSON.stringify({cart,saved:[...saved],note,shipGov,shipArea}))}catch{toast('اختياراتك متاحة بهالجلسة، بس تعذّر حفظها على الجهاز.')}}
 function toast(s){$('#toast').textContent=s;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
 function updateCounters(){const qty=cart.reduce((s,x)=>s+x.qty,0);document.querySelectorAll('.cart-count').forEach(e=>e.textContent=ar(qty));$('#savedCount').textContent=ar(saved.size);$('#bottomCount').textContent=cart.length?`${ar(cart.length)} اختيار · ${ar(qty)} عبوة/قطعة`:'ما اخترت شي للحين';$('#savedBtn').setAttribute('aria-pressed',String(filters.saved));}
 function match(p){if(filters.saved&&!saved.has(p.id))return false;if(filters.group&&p.group!==filters.group)return false;if(filters.duration&&p.duration!==filters.duration)return false;if(filters.q&&!normalize([p.name,p.variant,p.desc,p.notes].join(' ')).includes(normalize(filters.q)))return false;if(filters.taste){if(p.group==='burners')return false;const terms=tastes.find(t=>t[0]===filters.taste)[2];if(!terms.some(x=>normalize([p.name,p.desc,p.notes].join(' ')).includes(normalize(x))))return false}const occ={home:['sticks90','sticks150','cones'],diwaniya:['galaxy5','mini3'],hospitality:['galaxy5','pyramids','cubes','pouches'],relax:['relax'],gift:['burners','packages','distributions','offers'],try:['assorted','packages','distributions','offers']};return !filters.occasion||occ[filters.occasion].includes(p.group)}
@@ -68,9 +70,42 @@ function syncScentPicker() {
 function openProduct(id,existing){const p=products.find(x=>x.id===id);if(!p)return;
   offerDraft=p.scentGroups?{product:p,scents:readScents(p,existing?.scents,products)}:null;$('#detailContent').innerHTML=`<div class="detail-layout"><div class="detail-photo"><img src="${p.image}" alt="${esc(p.name)}"></div><div class="detail-copy"><p class="variant">${esc(p.variant)}</p><h2 id="detailTitle">${esc(p.name)}</h2><strong class="product-price">${priceLabel(p)}</strong><p>${esc(p.desc)}</p><div class="facts">${p.facts.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.notes?`<div class="detail-notes">${esc(p.notes)}</div>`:''}${p.colors.length?`<fieldset class="color-row"><legend>اختَر اللون</legend>${p.colors.map((c,i)=>`<label><input type="radio" name="productColor" value="${c}" ${i?'':'checked'}>${c}</label>`).join('')}</fieldset>`:''}${offerDraft?scentPicker(p):''}<div class="detail-add ${offerDraft?'scent-add':''}">${offerDraft?'':quantityHTML(1,'data-detail-qty="true"')}<button class="primary" id="addDetail" data-id="${p.id}">${existing?'احفظ الروايح':'أضف لاختياراتي'}</button></div></div></div>`;if(offerDraft)syncScentPicker();$('#productDialog').showModal();$('#productDialog').scrollTop=0;}
 $('#productDialog').addEventListener('close',()=>{offerDraft=null;if(editKey!==null){editKey=null;openCart();}});
-function message(){return buildMessage(cart,products,note)}
+
+function syncDeliveryFields(){
+  const names=areas.find(([g])=>g===shipGov)?.[1]||[];
+  $('#shipGov').innerHTML='<option value="">اختَر المحافظة</option>'+areas.map(([g])=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
+  $('#shipGov').value=shipGov;
+  $('#shipArea').innerHTML='<option value="">اختَر المنطقة</option>'+names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  $('#shipArea').disabled=!names.length;
+  $('#shipArea').value=shipArea;
+}
+function renderShipping(q) {
+  $('#shippingPanel').hidden=!cart.length;
+  $('#shipSubtotal').textContent=q.subtotal===null?'يتأكد على واتساب':kwd(q.subtotal);
+  $('#shipFee').textContent=q.fee===null?(q.selected?'يتأكد على واتساب':'اختَر المنطقة'):q.fee===0?'مجاني':kwd(q.fee);
+  $('#shipTotal').textContent=q.total===null?'—':kwd(q.total);
+  const showProgress=q.remaining!==null&&!q.remote&&q.status!=='promo-free';
+  $('#shipMeter').hidden=!showProgress;
+  $('#shipMeter').value=showProgress?Math.min(q.subtotal,threshold):0;
+  let caption;
+  if(q.status==='remote')caption='توصيل هالمنطقة ثابت: ٥ د.ك، وما يشمله الشحن المجاني.';
+  else if(q.status==='remote-promo')caption='رسوم توصيل هالعرض لمنطقتك تتأكد على واتساب.';
+  else if(q.status==='promo-free')caption='هالعرض يشمل توصيل مجاني لمنطقتك.';
+  else if(q.remaining===null)caption='نأكد المجموع ورسوم الشحن على واتساب.';
+  else if(q.remaining===0)caption=q.selected?'وصلت للشحن المجاني!':'وصلت ١٥ د.ك! اختَر منطقتك عشان نأكد الشحن المجاني.';
+  else caption='باقي '+kwd(q.remaining)+' للشحن المجاني'+(q.selected?'':' بالمناطق المشمولة')+'.';
+  if(q.status==='mixed-promo')caption+=' رسوم التوصيل مع العرض تتأكد على واتساب.';
+  const el=$('#shipHint');if(el.textContent!==caption)el.textContent=caption;
+}
+function quote(){return deliveryQuote(cart,products,shipGov,shipArea);}
+function message(q=quote()){return buildMessage(cart,products,note,shippingMessage(q,shipGov,shipArea));}
+$('#shipGov').addEventListener('change',e=>{shipGov=e.target.value;shipArea='';syncDeliveryFields();persist();updateMessage();});
+$('#shipArea').addEventListener('change',e=>{shipArea=e.target.value;persist();updateMessage();});
+
 function updateMessage() {
-  const msg = message();
+  const q=quote();
+  renderShipping(q);
+  const msg = message(q);
   const link = $('#whatsappLink');
   $('#messagePreview').textContent = msg;
   const pending=cart.some(x=>{const p=products.find(p=>p.id===x.id);return p&&!scentsComplete(p,x.scents);});
@@ -93,7 +128,7 @@ async function loadContact() {
     updateMessage();
   } catch { /* The copy button remains available offline. */ }
 }
-function renderCart(){updateCounters();const isEmpty=!cart.length;$('#cartBottom').hidden=isEmpty;if(isEmpty){$('#cartContent').innerHTML='<div class="cart-empty"><span>♡</span><h3>اختياراتك ناطرتك</h3><p>تصفّح الروائح، وأضف اللي يعجبك هني.</p><button class="primary" data-close="cartDialog">كمّل اختيارك</button></div>';return}$('#cartContent').innerHTML=cart.map(x=>{const p=products.find(p=>p.id===x.id),key=cartKey(x);return `<div class="cart-item"><img src="${p.image}" alt="${esc(p.name)}"><div><h3>${esc(p.name)}</h3><strong class="product-price">${priceLabel(p)}</strong><p>${esc(p.variant)}${x.color?' · اللون: '+esc(x.color):''}</p>${p.scentGroups?`<ul class="cart-scents">${scentSummary(p,x.scents,products).map(s=>`<li>${esc(s)}</li>`).join('')}</ul><button class="detail-button scent-edit" data-edit-scents="${esc(key)}">${scentsComplete(p,x.scents)?'عدّل الروايح':'كمّل اختيار الروايح'}</button>`:''}<div class="cart-item-controls">${quantityHTML(x.qty,`data-key="${esc(key)}"`)}<button class="remove-item" data-remove="${esc(key)}" aria-label="حذف ${esc(p.name)}">حذف</button></div></div></div>`}).join('');$('#orderNote').value=note;updateMessage()}
+function renderCart(){updateCounters();const isEmpty=!cart.length;$('#cartBottom').hidden=isEmpty;$('#shippingPanel').hidden=isEmpty;if(isEmpty){$('#cartContent').innerHTML='<div class="cart-empty"><span>♡</span><h3>اختياراتك ناطرتك</h3><p>تصفّح الروائح، وأضف اللي يعجبك هني.</p><button class="primary" data-close="cartDialog">كمّل اختيارك</button></div>';return}$('#cartContent').innerHTML=cart.map(x=>{const p=products.find(p=>p.id===x.id),key=cartKey(x);return `<div class="cart-item"><img src="${p.image}" alt="${esc(p.name)}"><div><h3>${esc(p.name)}</h3><strong class="product-price">${priceLabel(p)}</strong><p>${esc(p.variant)}${x.color?' · اللون: '+esc(x.color):''}</p>${p.scentGroups?`<ul class="cart-scents">${scentSummary(p,x.scents,products).map(s=>`<li>${esc(s)}</li>`).join('')}</ul><button class="detail-button scent-edit" data-edit-scents="${esc(key)}">${scentsComplete(p,x.scents)?'عدّل الروايح':'كمّل اختيار الروايح'}</button>`:''}<div class="cart-item-controls">${quantityHTML(x.qty,`data-key="${esc(key)}"`)}<button class="remove-item" data-remove="${esc(key)}" aria-label="حذف ${esc(p.name)}">حذف</button></div></div></div>`}).join('');$('#orderNote').value=note;updateMessage()}
 function openCart(){renderCart();$('#cartDialog').showModal()}
 function toggleSave(id){if(saved.has(id))saved.delete(id);else saved.add(id);persist();render()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.dataset.close){$('#'+b.dataset.close).close();return}if(b.dataset.save){toggleSave(b.dataset.save);return}if(b.dataset.detail){openProduct(b.dataset.detail);return}if(b.dataset.add){const p=products.find(p=>p.id===b.dataset.add);if(p?.colors.length||p?.scentGroups)openProduct(p.id);else if(p)add(p.id);return}if(b.dataset.editScents){const x=cart.find(x=>cartKey(x)===b.dataset.editScents);if(x){editKey=cartKey(x);$('#cartDialog').close();openProduct(x.id,x);}return;}
@@ -124,4 +159,4 @@ $('#search').addEventListener('input',e=>{filters.q=e.target.value;render()});$(
 $('#orderNote').addEventListener('input',e=>{note=e.target.value;persist();updateMessage()});$('#cartContent').addEventListener('input',e=>{if(!e.target.matches('input[data-key]'))return;const x=cart.find(x=>cartKey(x)===e.target.dataset.key);if(x){x.qty=clampQty(e.target.value);persist();updateCounters();updateMessage()}});$('#cartContent').addEventListener('change',e=>{if(!e.target.matches('input[data-key]'))return;const x=cart.find(x=>cartKey(x)===e.target.dataset.key);if(x){x.qty=clampQty(e.target.value);e.target.value=x.qty;persist();updateCounters();updateMessage()}});$('#detailContent').addEventListener('change',e=>{if(e.target.matches('input[data-detail-qty]'))e.target.value=clampQty(e.target.value)});
 $('#clearCart').onclick=()=>{cart=[];note='';persist();renderCart();toast('تم إفراغ الاختيارات')};$('#clearSaved').onclick=()=>{saved.clear();persist();render();toast('تم مسح المحفوظة')};$('#copyMessage').onclick=async()=>{try{await navigator.clipboard.writeText(message());toast('تم نسخ الرسالة')}catch{$('#messageDetails').open=true;const r=document.createRange();r.selectNodeContents($('#messagePreview'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('حدّدنا الرسالة، اضغط نسخ من جهازك')}};
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
-(async()=>{try{const results=await Promise.all([fetch('products.json'),fetch('config.json')]);if(results.some(r=>!r.ok))throw Error('load');[products,config]=await Promise.all(results.map(r=>r.json()));const state=read('ansaam-selection-v1',{});cart=cleanCart(state.cart,products);saved=new Set((Array.isArray(state.saved)?state.saved:[]).filter(id=>products.some(p=>p.id===id)));note=typeof state.note==='string'?state.note.slice(0,500):'';$('#tasteOptions').innerHTML='<button data-taste="" aria-pressed="true">كل الروايح</button>'+tastes.map(t=>`<button data-taste="${t[0]}" aria-pressed="false">${t[1]}</button>`).join('');$('#groupSelect').innerHTML=groups.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');syncDuration();render();void loadContact()}catch(err){$('#products').innerHTML='<div class="empty"><h3>تعذّر تحميل المجموعة</h3><p>تأكّد من اتصالك وحاول مرة ثانية.</p><button class="primary" onclick="location.reload()">إعادة المحاولة</button></div>';console.error('catalog initialization failed')}})();
+(async()=>{try{const results=await Promise.all([fetch('products.json'),fetch('config.json')]);if(results.some(r=>!r.ok))throw Error('load');[products,config]=await Promise.all(results.map(r=>r.json()));const state=read('ansaam-selection-v1',{});cart=cleanCart(state.cart,products);shipGov=areas.some(([g])=>g===state.shipGov)?state.shipGov:'';shipArea=isArea(shipGov,state.shipArea)?state.shipArea:'';syncDeliveryFields();saved=new Set((Array.isArray(state.saved)?state.saved:[]).filter(id=>products.some(p=>p.id===id)));note=typeof state.note==='string'?state.note.slice(0,500):'';$('#tasteOptions').innerHTML='<button data-taste="" aria-pressed="true">كل الروايح</button>'+tastes.map(t=>`<button data-taste="${t[0]}" aria-pressed="false">${t[1]}</button>`).join('');$('#groupSelect').innerHTML=groups.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');syncDuration();render();void loadContact()}catch(err){$('#products').innerHTML='<div class="empty"><h3>تعذّر تحميل المجموعة</h3><p>تأكّد من اتصالك وحاول مرة ثانية.</p><button class="primary" onclick="location.reload()">إعادة المحاولة</button></div>';console.error('catalog initialization failed')}})();
