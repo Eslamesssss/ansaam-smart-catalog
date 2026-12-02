@@ -1132,7 +1132,8 @@
     "image": "assets/wood_ornament.jpg",
     "variant": "مباخر وهدايا",
     "duration": "",
-    "colors": []
+    "colors": [],
+    "priceKwd": 4
   },
   {
     "id": "waterfall_mountain",
