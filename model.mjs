@@ -44,8 +44,14 @@ export function buildMessage(cart,products,note='',delivery=''){
   const lines=cart.flatMap((x,i)=>{
     const p=map.get(x.id);if(!p)return [];
     const unit=p.group==='burners'?(p.id==='gift_set'?'طقم':'قطعة'):p.group==='packages'?'باكج':p.group==='distributions'?'توزيعة':p.group==='offers'?'عرض':'عبوة';
-    const line=(i+1)+'. '+p.name+' — '+p.variant+(x.color?' — اللون: '+x.color:'')+' — الكمية: '+x.qty+' '+unit;
+    const digit=n=>n.toLocaleString('ar-KW-u-nu-arab',{useGrouping:false});
+    const feminine=['عبوة','قطعة','توزيعة'].includes(unit);
+    const plural={عبوة:'عبوات',قطعة:'قطع',توزيعة:'توزيعات',طقم:'أطقم',باكج:'باكجات',عرض:'عروض'};
+    const dual={عبوة:'عبوتين',قطعة:'قطعتين',توزيعة:'توزيعتين',طقم:'طقمين',باكج:'باكجين',عرض:'عرضين'};
+    const quantity=x.qty===1?unit+(feminine?' وحدة':' واحد'):x.qty===2?dual[unit]:digit(x.qty)+' '+(x.qty<=10?plural[unit]:unit);
+    const variant=p.group==='mini3'?'٣ ساعات':p.variant;
+    const line=digit(i+1)+'. '+p.name+(variant?' ('+variant+')':'')+(x.color?'، اللون: '+x.color:'')+' × '+quantity;
     return [line,...(x.scents?.length?scentSummary(p,x.scents,products).map(s=>'   • '+s):[])];
   });
-  return ['السلام عليكم، يعطيكم العافية','', 'اخترت هالمنتجات من دليل أنسام الكويت:',...lines,'',...(delivery?[delivery,'']:[]),...(note.trim()?['ملاحظتي: '+note.trim(),'']:[]),'هالمنتجات متوفّرة عندكم؟'].join('\n');
+  return ['السلام عليكم، يعطيكم العافية','', 'اخترت هالمنتجات من دليل أنسام الكويت:',...lines,'',...(delivery?[delivery,'']:[]),...(note.trim()?['ملاحظتي: '+note.trim(),'']:[]),'بس حبيت أسأل، اللي اخترته متوفّر؟'].join('\n');
 }
