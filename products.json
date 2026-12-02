@@ -1387,48 +1387,6 @@
     ]
   },
   {
-    "id": "collection-mqnnad024szmmhlndkqc",
-    "name": "عرض جلاكسي ٥ ساعات",
-    "variant": "توزيعة",
-    "group": "distributions",
-    "desc": "علبتين من اختيارك والثالثة هدية",
-    "notes": "",
-    "facts": [],
-    "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/mqnnad024szmmhlndkqc.jpg",
-    "colors": [],
-    "duration": "5h",
-    "priceKwd": 4.5,
-    "scentGroups": [
-      {
-        "category": "galaxy5",
-        "count": 3,
-        "unit": "علبة",
-        "label": "جلاكسي ٥ ساعات"
-      }
-    ]
-  },
-  {
-    "id": "collection-w8gqc7ux35qetf0u1riq",
-    "name": "عرض ميني جلاكسي ٣ ساعات",
-    "variant": "توزيعة",
-    "group": "distributions",
-    "desc": "٣ علب من اختيارك والرابعة هدية",
-    "notes": "",
-    "facts": [],
-    "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/ansam_dashboard/collections/w8gqc7ux35qetf0u1riq.jpg",
-    "colors": [],
-    "duration": "3h",
-    "priceKwd": 6,
-    "scentGroups": [
-      {
-        "category": "mini3",
-        "count": 4,
-        "unit": "علبة",
-        "label": "ميني جلاكسي ٣ ساعات"
-      }
-    ]
-  },
-  {
     "id": "collection-nyao1qxksujkeuto6mmg",
     "name": "علبتين أعواد ٣ ساعات مع مبخرة",
     "variant": "توزيعة",
