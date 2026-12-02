@@ -50,6 +50,20 @@ export function buildMessage(cart,products,note='',delivery=''){
     const dual={عبوة:'عبوتين',قطعة:'قطعتين',توزيعة:'توزيعتين',طقم:'طقمين',باكج:'باكجين',عرض:'عرضين'};
     const quantity=x.qty===1?unit+(feminine?' وحدة':' واحد'):x.qty===2?dual[unit]:digit(x.qty)+' '+(x.qty<=10?plural[unit]:unit);
     const variant=p.group==='mini3'?'٣ ساعات':p.variant;
+    const composite=['offers','packages','distributions'].includes(p.group);
+    if(composite){
+      const title=p.name.startsWith(unit+' ')?p.name:unit+': '+p.name;
+      const line=digit(i+1)+'. '+title+(x.color?'، اللون: '+x.color:'')+(x.qty===1?'':' × '+quantity);
+      const groups=p.scentGroups||[];
+      const selections=groups.flatMap((g,j)=>{
+        const rows=(x.scents?.[j]||[]).flatMap(([id,q])=>{
+          const scent=map.get(id);
+          return scent?['   • '+scent.name+' × '+digit(q)]:[];
+        });
+        return rows.length&&groups.length>1?['   '+g.label+':',...rows]:rows;
+      });
+      return selections.length?[line,x.qty===1?'   اختيارات الروايح:':'   اختيارات الروايح لكل '+unit+':',...selections]:[line];
+    }
     const line=digit(i+1)+'. '+p.name+(variant?' ('+variant+')':'')+(x.color?'، اللون: '+x.color:'')+' × '+quantity;
     return [line,...(x.scents?.length?scentSummary(p,x.scents,products).map(s=>'   • '+s):[])];
   });
