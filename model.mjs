@@ -47,5 +47,5 @@ export function buildMessage(cart,products,note='',delivery=''){
     const line=(i+1)+'. '+p.name+' — '+p.variant+(x.color?' — اللون: '+x.color:'')+' — الكمية: '+x.qty+' '+unit;
     return [line,...(x.scents?.length?scentSummary(p,x.scents,products).map(s=>'   • '+s):[])];
   });
-  return ['السلام عليكم، يعطيكم العافية','', 'اخترت هالمنتجات من دليل أنسام الكويت:',...lines,'',...(delivery?[delivery,'']:[]),...(note.trim()?['ملاحظتي: '+note.trim(),'']:[]),'ممكن أتأكد من التوفّر؟'].join('\n');
+  return ['السلام عليكم، يعطيكم العافية','', 'اخترت هالمنتجات من دليل أنسام الكويت:',...lines,'',...(delivery?[delivery,'']:[]),...(note.trim()?['ملاحظتي: '+note.trim(),'']:[]),'هالمنتجات متوفّرة عندكم؟'].join('\n');
 }
