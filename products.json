@@ -1448,5 +1448,101 @@
         "label": "أعواد ٩٠ دقيقة"
       }
     ]
+  },
+  {
+    "id": "collection-87956f6e-dbc7-4bd8-988d-4f5471407b14",
+    "name": "٣ علب بخور ٩٠ دقيقة مع مبخرة صغيرة",
+    "variant": "عرض بخور مع مبخرة",
+    "group": "distributions",
+    "desc": "روايح البخور من اختيارك، والمبخرة ضمن العرض.",
+    "notes": "",
+    "facts": [
+      "مبخرة خشبية صغيرة",
+      "توصيل مجاني داخل الكويت"
+    ],
+    "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/v1796212967/ansam_dashboard/collections/o61ae0wdfopmyjb6nh3y.jpg",
+    "colors": [],
+    "duration": "90m",
+    "priceKwd": 5.5,
+    "scentGroups": [
+      {
+        "category": "sticks90",
+        "count": 3,
+        "unit": "علبة",
+        "label": "أعواد ٩٠ دقيقة"
+      }
+    ]
+  },
+  {
+    "id": "collection-c50f4b03-ef34-494a-8bd2-00e0968541ae",
+    "name": "علبتين بخور ساعتين ونص مع مبخرة كبيرة",
+    "variant": "عرض بخور مع مبخرة",
+    "group": "distributions",
+    "desc": "روايح البخور من اختيارك، والمبخرة ضمن العرض.",
+    "notes": "",
+    "facts": [
+      "مبخرة خشبية كبيرة",
+      "توصيل مجاني داخل الكويت"
+    ],
+    "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/v1796211776/ansam_dashboard/collections/qolmbxy479hbenk5jsjs.jpg",
+    "colors": [],
+    "duration": "150m",
+    "priceKwd": 6,
+    "scentGroups": [
+      {
+        "category": "sticks150",
+        "count": 2,
+        "unit": "علبة",
+        "label": "أعواد ساعتين ونصف"
+      }
+    ]
+  },
+  {
+    "id": "collection-d669784e-c85c-4a35-b231-1db24a621202",
+    "name": "علبتين بخور ٣ ساعات مع مبخرة صغيرة",
+    "variant": "عرض بخور مع مبخرة",
+    "group": "distributions",
+    "desc": "روايح البخور من اختيارك، والمبخرة ضمن العرض.",
+    "notes": "",
+    "facts": [
+      "مبخرة خشبية صغيرة",
+      "توصيل مجاني داخل الكويت"
+    ],
+    "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/v1796211517/ansam_dashboard/collections/n9whis8qumprjreukfzi.jpg",
+    "colors": [],
+    "duration": "3h",
+    "priceKwd": 5.5,
+    "scentGroups": [
+      {
+        "category": "mini3",
+        "count": 2,
+        "unit": "علبة",
+        "label": "ميني جلاكسي ٣ ساعات"
+      }
+    ]
+  },
+  {
+    "id": "collection-0b8c5c98-150c-4325-beb6-08321b866aba",
+    "name": "علبة بخور ٥ ساعات مع مبخرة كبيرة",
+    "variant": "عرض بخور مع مبخرة",
+    "group": "distributions",
+    "desc": "روايح البخور من اختيارك، والمبخرة ضمن العرض.",
+    "notes": "",
+    "facts": [
+      "مبخرة خشبية كبيرة",
+      "توصيل مجاني داخل الكويت"
+    ],
+    "image": "https://res.cloudinary.com/dgojqza2y/image/upload/w_600,c_limit,q_auto,f_auto/v1796210854/ansam_dashboard/collections/ero5plgfobchgswc8qnq.jpg",
+    "colors": [],
+    "duration": "5h",
+    "priceKwd": 5,
+    "scentGroups": [
+      {
+        "category": "galaxy5",
+        "count": 1,
+        "unit": "علبة",
+        "label": "جلاكسي ٥ ساعات"
+      }
+    ]
   }
 ]
