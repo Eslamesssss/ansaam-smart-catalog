@@ -31,7 +31,27 @@ function add(id,color='',qty=1){cart=addItem(cart,id,color,qty);persist();update
 function quantityHTML(q,attrs=''){return `<div class="quantity"><button data-delta="-1" ${attrs} aria-label="تقليل الكمية">−</button><input type="number" min="1" max="99" inputmode="numeric" value="${q}" ${attrs} aria-label="الكمية"><button data-delta="1" ${attrs} aria-label="زيادة الكمية">+</button></div>`}
 function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$('#detailContent').innerHTML=`<div class="detail-layout"><div class="detail-photo"><img src="${p.image}" alt="${esc(p.name)}"></div><div class="detail-copy"><p class="variant">${esc(p.variant)}</p><h2 id="detailTitle">${esc(p.name)}</h2><p>${esc(p.desc)}</p><div class="facts">${p.facts.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.notes?`<div class="detail-notes">${esc(p.notes)}</div>`:''}${p.colors.length?`<fieldset class="color-row"><legend>اختَر اللون</legend>${p.colors.map((c,i)=>`<label><input type="radio" name="productColor" value="${c}" ${i?'':'checked'}>${c}</label>`).join('')}</fieldset>`:''}<div class="detail-add">${quantityHTML(1,'data-detail-qty="true"')}<button class="primary" id="addDetail" data-id="${p.id}">أضف لاختياراتي</button></div></div></div>`;$('#productDialog').showModal()}
 function message(){return buildMessage(cart,products,note)}
-function updateMessage(){const msg=message();$('#messagePreview').textContent=msg;$('#whatsappLink').href=`https://wa.me/${config.whatsapp || ''}?text=${encodeURIComponent(msg)}`;}
+function updateMessage() {
+  const msg = message();
+  const link = $('#whatsappLink');
+  $('#messagePreview').textContent = msg;
+  if (/^[1-9]\d{6,14}$/.test(config.whatsapp || '')) {
+    link.href = 'https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(msg);
+    link.textContent = 'افتح واتساب أنسام';
+  } else {
+    link.removeAttribute('href');
+    link.textContent = 'تقدر تنسخ الرسالة من الزر التالي';
+  }
+}
+async function loadContact() {
+  try {
+    const response = await fetch('api/contact');
+    if (!response.ok) return;
+    const contact = await response.json();
+    if (contact.whatsapp) config.whatsapp = contact.whatsapp;
+    updateMessage();
+  } catch { /* The copy button remains available offline. */ }
+}
 function renderCart(){updateCounters();const isEmpty=!cart.length;$('#cartBottom').hidden=isEmpty;if(isEmpty){$('#cartContent').innerHTML='<div class="cart-empty"><span>♡</span><h3>اختياراتك ناطرتك</h3><p>تصفّح الروائح، وأضف اللي يعجبك هني.</p><button class="primary" data-close="cartDialog">كمّل اختيارك</button></div>';return}$('#cartContent').innerHTML=cart.map(x=>{const p=products.find(p=>p.id===x.id),key=itemKey(x.id,x.color);return `<div class="cart-item"><img src="${p.image}" alt="${esc(p.name)}"><div><h3>${esc(p.name)}</h3><p>${esc(p.variant)}${x.color?' · اللون: '+esc(x.color):''}</p><div class="cart-item-controls">${quantityHTML(x.qty,`data-key="${esc(key)}"`)}<button class="remove-item" data-remove="${esc(key)}" aria-label="حذف ${esc(p.name)}">حذف</button></div></div></div>`}).join('');$('#orderNote').value=note;updateMessage()}
 function openCart(){renderCart();$('#cartDialog').showModal()}
 function toggleSave(id){if(saved.has(id))saved.delete(id);else saved.add(id);persist();render()}
@@ -42,4 +62,4 @@ $('#search').addEventListener('input',e=>{filters.q=e.target.value;render()});$(
 $('#orderNote').addEventListener('input',e=>{note=e.target.value;persist();updateMessage()});$('#cartContent').addEventListener('input',e=>{if(!e.target.matches('input[data-key]'))return;const x=cart.find(x=>itemKey(x.id,x.color)===e.target.dataset.key);if(x){x.qty=clampQty(e.target.value);persist();updateCounters();updateMessage()}});$('#cartContent').addEventListener('change',e=>{if(!e.target.matches('input[data-key]'))return;const x=cart.find(x=>itemKey(x.id,x.color)===e.target.dataset.key);if(x){x.qty=clampQty(e.target.value);e.target.value=x.qty;persist();updateCounters();updateMessage()}});$('#detailContent').addEventListener('change',e=>{if(e.target.matches('input[data-detail-qty]'))e.target.value=clampQty(e.target.value)});
 $('#clearCart').onclick=()=>{cart=[];note='';persist();renderCart();toast('تم إفراغ الاختيارات')};$('#clearSaved').onclick=()=>{saved.clear();persist();render();toast('تم مسح المحفوظة')};$('#copyMessage').onclick=async()=>{try{await navigator.clipboard.writeText(message());toast('تم نسخ الرسالة')}catch{$('#messageDetails').open=true;const r=document.createRange();r.selectNodeContents($('#messagePreview'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);toast('حدّدنا الرسالة، اضغط نسخ من جهازك')}};
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
-(async()=>{try{const results=await Promise.all([fetch('products.json'),fetch('config.json')]);if(results.some(r=>!r.ok))throw Error('load');[products,config]=await Promise.all(results.map(r=>r.json()));const state=read('ansaam-selection-v1',{});cart=cleanCart(state.cart,products);saved=new Set((Array.isArray(state.saved)?state.saved:[]).filter(id=>products.some(p=>p.id===id)));note=typeof state.note==='string'?state.note.slice(0,500):'';$('#tasteOptions').innerHTML='<button data-taste="" aria-pressed="true">كل الروايح</button>'+tastes.map(t=>`<button data-taste="${t[0]}" aria-pressed="false">${t[1]}</button>`).join('');$('#groupSelect').innerHTML=groups.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');syncDuration();render()}catch(err){$('#products').innerHTML='<div class="empty"><h3>تعذّر تحميل المجموعة</h3><p>تأكّد من اتصالك وحاول مرة ثانية.</p><button class="primary" onclick="location.reload()">إعادة المحاولة</button></div>';console.error('catalog initialization failed')}})();
+(async()=>{try{const results=await Promise.all([fetch('products.json'),fetch('config.json')]);if(results.some(r=>!r.ok))throw Error('load');[products,config]=await Promise.all(results.map(r=>r.json()));const state=read('ansaam-selection-v1',{});cart=cleanCart(state.cart,products);saved=new Set((Array.isArray(state.saved)?state.saved:[]).filter(id=>products.some(p=>p.id===id)));note=typeof state.note==='string'?state.note.slice(0,500):'';$('#tasteOptions').innerHTML='<button data-taste="" aria-pressed="true">كل الروايح</button>'+tastes.map(t=>`<button data-taste="${t[0]}" aria-pressed="false">${t[1]}</button>`).join('');$('#groupSelect').innerHTML=groups.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join('');syncDuration();render();void loadContact()}catch(err){$('#products').innerHTML='<div class="empty"><h3>تعذّر تحميل المجموعة</h3><p>تأكّد من اتصالك وحاول مرة ثانية.</p><button class="primary" onclick="location.reload()">إعادة المحاولة</button></div>';console.error('catalog initialization failed')}})();
