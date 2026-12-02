@@ -160,8 +160,8 @@ export function deliveryQuote(cart,products,governorate,area){
   return {subtotal,remaining,selected,remote,fee,status,total:fee===null||subtotal===null?null:subtotal+fee};
 }
 export function shippingMessage(quote,governorate,area){
-  if(!quote.selected)return '';
+  if(!quote.selected)return 'الإجمالي بعد الشحن: يتحدّد بعد اختيار المنطقة';
   return ['منطقة التوصيل: '+governorate+'، '+area,
     'الشحن: '+(quote.fee===null?'يتأكد على واتساب':quote.fee===0?'مجاني':kwd(quote.fee)),
-    ...(quote.total===null?[]:['الإجمالي مع الشحن: '+kwd(quote.total)])].join('\n');
+    'الإجمالي بعد الشحن: '+(quote.total===null?'يتأكد على واتساب':kwd(quote.total))].join('\n');
 }
