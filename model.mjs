@@ -43,7 +43,7 @@ export function buildMessage(cart,products,note=''){
   const map=new Map(products.map(p=>[p.id,p]));
   const lines=cart.flatMap((x,i)=>{
     const p=map.get(x.id);if(!p)return [];
-    const unit=p.group==='burners'?(p.id==='gift_set'?'طقم':'قطعة'):p.group==='packages'?'باكدج':p.group==='distributions'?'توزيعة':'عبوة';
+    const unit=p.group==='burners'?(p.id==='gift_set'?'طقم':'قطعة'):p.group==='packages'?'باكج':p.group==='distributions'?'توزيعة':p.group==='offers'?'عرض':'عبوة';
     const line=(i+1)+'. '+p.name+' — '+p.variant+(x.color?' — اللون: '+x.color:'')+' — الكمية: '+x.qty+' '+unit;
     return [line,...(x.scents?.length?scentSummary(p,x.scents,products).map(s=>'   • '+s):[])];
   });
