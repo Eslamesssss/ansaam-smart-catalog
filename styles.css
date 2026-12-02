@@ -64,3 +64,5 @@ fieldset.color-row{border:0;padding:0}.color-row legend{font-size:14px;margin-bo
   .selection-bottom { gap: 6px; margin-top: 10px; padding-top: 10px; }
   .selection-caption { margin-top: 8px; }
 }
+
+.product-price { display: block; margin-block: .35rem; color: #59432d; font-variant-numeric: tabular-nums; }
