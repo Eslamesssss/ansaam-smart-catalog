@@ -4,7 +4,7 @@ export const scentAllowed=(offer,group,product)=>{
   if(!product||!group)return false;
   if(offer.id==='collection-ry3cwffg5sqesuj7wkgu'&&group.category==='sticks90'){
     if(['6223007571777','6224009969203'].includes(product.id))return false;
-    if(['6224009969241','6223007571173','6223007571166'].includes(product.id))return true;
+    if(['6224009969241','6223007571173','6223007571166','6223007571180'].includes(product.id))return true;
   }
   return product.group===group.category;
 };
