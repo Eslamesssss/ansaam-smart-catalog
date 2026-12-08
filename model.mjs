@@ -1,6 +1,13 @@
 export const clampQty=v=>Math.max(1,Math.min(99,Math.trunc(Number(v)||1)));
 export const normalize=s=>String(s||'').normalize('NFKC').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064b-\u065f\u0670ـ]/g,'').toLowerCase();
-export const scentAllowed=(offer,group,product)=>Boolean(product&&group&&product.group===group.category&&!(offer.id==='collection-ry3cwffg5sqesuj7wkgu'&&['6223007571777','6224009969203'].includes(product.id)));
+export const scentAllowed=(offer,group,product)=>{
+  if(!product||!group)return false;
+  if(offer.id==='collection-ry3cwffg5sqesuj7wkgu'&&group.category==='sticks90'){
+    if(['6223007571777','6224009969203'].includes(product.id))return false;
+    if(['6224009969241','6223007571173','6223007571166'].includes(product.id))return true;
+  }
+  return product.group===group.category;
+};
 export function readScents(offer,raw,products){
   const byId=new Map(products.map(p=>[p.id,p]));
   return (offer.scentGroups||[]).map((group,i)=>{
