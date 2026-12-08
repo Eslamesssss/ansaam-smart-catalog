@@ -1,4 +1,4 @@
-import {clampQty,normalize,cartKey,cleanCart,addItem,buildMessage,readScents,scentTotal,scentsComplete,scentSummary} from './model.mjs';
+import {clampQty,normalize,cartKey,cleanCart,addItem,buildMessage,readScents,scentTotal,scentsComplete,scentSummary,scentAllowed} from './model.mjs';
 import {areas,threshold,kwd,isArea,deliveryQuote,shippingMessage} from './shipping.mjs';
 let shipGov='',shipArea='';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),ar=n=>Number(n).toLocaleString('ar-KW');
@@ -41,7 +41,7 @@ function scentPicker(p) {
     <p>زِد أو قلّل الكمية لكل ريحة. سعر العرض ما يتغيّر.</p>
     ${p.scentGroups.map((g,i)=>`<details class="scent-group" ${i===0?'open':''}>
       <summary><span>${esc(g.label)} <small>· ${ar(g.count)} ${esc(g.unit)}</small></span><b data-scent-count="${i}"></b></summary>
-      <div class="scent-options">${products.filter(x=>x.group===g.category).map(x=>`<div class="scent-row">
+      <div class="scent-options">${products.filter(x=>scentAllowed(p,g,x)).map(x=>`<div class="scent-row">
         <img src="${esc(x.image)}" loading="lazy" alt="">
         <span>${esc(x.name)}</span>
         <div class="scent-controls">
@@ -135,7 +135,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
 if(b.dataset.scentStep&&offerDraft){
   const i=Number(b.dataset.scentGroup),{product:p,scents}=offerDraft,g=p.scentGroups[i];
   const id=b.dataset.scentId,step=Number(b.dataset.scentStep),counts=new Map(scents[i]);
-  if(!g||!products.some(x=>x.id===id&&x.group===g.category)||![1,-1].includes(step))return;
+  if(!g||!products.some(x=>x.id===id&&scentAllowed(p,g,x))||![1,-1].includes(step))return;
   const n=(counts.get(id)||0)+step;
   if((step>0&&scentTotal(scents[i])>=g.count)||n<0)return;
   if(n)counts.set(id,n);else counts.delete(id);

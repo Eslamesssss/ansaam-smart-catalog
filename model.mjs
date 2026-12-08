@@ -1,14 +1,16 @@
 export const clampQty=v=>Math.max(1,Math.min(99,Math.trunc(Number(v)||1)));
 export const normalize=s=>String(s||'').normalize('NFKC').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\u064b-\u065f\u0670ـ]/g,'').toLowerCase();
+export const scentAllowed=(offer,group,product)=>Boolean(product&&group&&product.group===group.category&&!(offer.id==='collection-ry3cwffg5sqesuj7wkgu'&&['6223007571777','6224009969203'].includes(product.id)));
 export function readScents(offer,raw,products){
   const byId=new Map(products.map(p=>[p.id,p]));
-  return (offer.scentGroups||[]).map(({category,count},i)=>{
+  return (offer.scentGroups||[]).map((group,i)=>{
+    const {count}=group;
     const picked=new Map();let remaining=count;
     const rows=Array.isArray(raw?.[i])?raw[i]:[];
     for(const entry of rows){
       if(!Array.isArray(entry))continue;
       const [id,value]=entry,q=Number.isSafeInteger(value)?Math.min(remaining,value):0;
-      if(q<=0||byId.get(id)?.group!==category)continue;
+      if(q<=0||!scentAllowed(offer,group,byId.get(id)))continue;
       picked.set(id,(picked.get(id)||0)+q);remaining-=q;
     }
     return [...picked].sort(([a],[b])=>a.localeCompare(b));
