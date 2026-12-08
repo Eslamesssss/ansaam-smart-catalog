@@ -1450,6 +1450,23 @@
     ]
   },
   {
+    "id": "offer-ramadan-90m-6",
+    "name": "عرض أنسام رمضان – ٦ علب",
+    "variant": "عرض خاص",
+    "group": "offers",
+    "desc": "٦ علب من أعواد بخور أنسام رمضان، مدة التعطير ٩٠ دقيقة. بـ ٥ دنانير بدلًا من ١٣٫٢٠٠ د.ك.",
+    "notes": "٦ علب بـ ٥ د.ك بدلًا من ١٣٫٢٠٠ د.ك",
+    "facts": [
+      "٦ علب",
+      "١٠ أعواد في العلبة",
+      "تعطير حتى ٩٠ دقيقة"
+    ],
+    "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_34ADs13qlGbfbZSW8kG8MJ9wii1/4b0b3830-c0d6-4c5e-ac54-f11cbcd4bde5.jpg",
+    "colors": [],
+    "duration": "90m",
+    "priceKwd": 5
+  },
+  {
     "id": "collection-87956f6e-dbc7-4bd8-988d-4f5471407b14",
     "name": "٣ علب بخور ٩٠ دقيقة مع مبخرة صغيرة",
     "variant": "عرض بخور مع مبخرة",
