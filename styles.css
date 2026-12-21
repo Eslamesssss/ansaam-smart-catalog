@@ -64,3 +64,50 @@ fieldset.color-row{border:0;padding:0}.color-row legend{font-size:14px;margin-bo
   .selection-bottom { gap: 6px; margin-top: 10px; padding-top: 10px; }
   .selection-caption { margin-top: 8px; }
 }
+
+.product-price { display: block; margin-block: .35rem; color: #59432d; font-variant-numeric: tabular-nums; }
+
+/* Build a package inside its existing product dialog. */
+.scent-picker { margin: 1rem 0 .5rem; }
+.scent-picker h3 { margin: 0 0 .35rem; }
+.scent-picker > p { margin: .4rem 0 .75rem; }
+.scent-group { border: 1px solid #e1d4bd; border-radius: 14px; margin-block: .55rem; background: #fffdf8; overflow: hidden; }
+.scent-group summary { cursor: pointer; padding: .7rem; display: flex; gap: .45rem; align-items: center; justify-content: space-between; font-weight: 700; min-height: 44px; }
+.scent-group summary::-webkit-details-marker { display: none; }
+.scent-group summary > span::before { content: '＋'; margin-inline-end: .3rem; color: #745635; }
+.scent-group[open] summary > span::before { content: '−'; }
+.scent-group summary small { font-weight: 400; }
+.scent-group summary b { flex: none; color: #5d472d; background: #f0e6d5; border-radius: 999px; padding: .2rem .55rem; font-size: .85rem; }
+.scent-group summary b.filled { color: #264c36; background: #e7f0e8; }
+.scent-options { padding-inline: .55rem; }
+.scent-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: .45rem; border-block-start: 1px solid #eee5d8; min-height: 52px; }
+.scent-row img { width: 32px; height: 38px; object-fit: contain; background: white; border-radius: 5px; }
+.scent-row > span { color: #372b20; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.3; }
+.scent-controls { display: flex; align-items: center; gap: .12rem; font-variant-numeric: tabular-nums; }
+.scent-controls button { width: 44px; height: 44px; padding: 0; border: 1px solid #d7c6ab; border-radius: 10px; background: white; color: #48331f; font-size: 1.15rem; }
+.scent-controls output { min-width: 1.4em; text-align: center; }
+.scent-controls button:disabled, .scent-add button:disabled, #copyMessage:disabled, #whatsappLink:not([href]) { opacity: .48; cursor: not-allowed; }
+.scent-progress { font-weight: 700; color: #59432d; }
+.scent-add { position: sticky; bottom: 0; background: #fffdf8; padding-block: .3rem .6rem; }
+.scent-add .primary { width: 100%; }
+.cart-scents { margin: .45rem 0; padding-inline-start: 1.1rem; color: #59432d; font-size: .84rem; }
+.scent-edit { margin-bottom: .45rem; }
+@media (max-width: 359px) { .scent-row { grid-template-columns: minmax(0,1fr) auto; } .scent-row img { display: none; } }
+
+/* Delivery estimate only needs a governorate and an area. */
+.shipping-panel[hidden], #shipMeter[hidden] { display: none; }
+.shipping-panel { border: 1px solid #e0d2b7; background: #f8f3e9; border-radius: 14px; margin: .85rem 0 1rem; padding: .75rem .9rem; }
+.shipping-panel h3 { font-size: 1rem; }
+#shipMeter { display: block; width: 100%; height: .55rem; margin: .45rem 0; accent-color: #88632e; background: #e6dece; border: 0; border-radius: 999px; overflow: hidden; }
+#shipMeter::-webkit-progress-bar { background: #e6dece; }
+#shipMeter::-webkit-progress-value { background: #88632e; border-radius: 999px; }
+#shipMeter::-moz-progress-bar { background: #88632e; border-radius: 999px; }
+.shipping-hint { color: #674b26; font-size: .88rem; font-weight: 700; }
+.shipping-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-block: .5rem; }
+.shipping-fields label { min-width: 0; font-size: .8rem; font-weight: 700; }
+.shipping-fields select { display: block; width: 100%; min-height: 44px; border: 1px solid #d9cbb3; background: #fffdf9; color: #302a23; padding: .3rem .45rem; border-radius: 8px; font-size: .86rem; }
+.shipping-fields select:disabled { opacity: .65; }
+.shipping-totals { margin: 0; font-size: .85rem; }
+.shipping-totals > div { display: flex; gap: .6rem; justify-content: space-between; align-items: baseline; }
+.shipping-totals dd { margin: 0; text-align: end; }
+.shipping-totals > div:last-child { border-top: 1px solid #e1d5bf; margin-top: .28rem; padding-top: .23rem; font-weight: 700; }
